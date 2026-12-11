@@ -154,7 +154,7 @@
       <div class="container content">
         <div class="page">
   <h1 class="page-title">Searchable Digitized Catalogue (beta)</h1>
-  <link rel="stylesheet" href="/ker-catalogue-preview/public/css/ker-catalogue.css?v=3">
+  <link rel="stylesheet" href="/ker-catalogue-preview/public/css/ker-catalogue.css?v=4">
 
 <div id="ker-app"
      data-src="/ker-catalogue-preview/public/data/ker-catalogue.json"
@@ -213,6 +213,7 @@
     </div>
   </form>
 
+  <div class="ker-main">
   <div class="ker-summary">
     <p id="ker-status" class="ker-status" role="status" aria-live="polite">Loading catalogue…</p>
     <button type="button" id="ker-reset" class="ker-reset" hidden>Clear search and filters</button>
@@ -224,12 +225,13 @@
     <a href="/ker-catalogue-preview/public/data/ker-catalogue.csv">CSV</a> or
     <a href="/ker-catalogue-preview/public/data/ker-catalogue.json">JSON</a>
     (generated from the PDF; see <code>_tools/ker-catalogue/</code>).</p>
+  </div>
 
   <noscript><p>This search needs JavaScript. The full catalogue is available as a
     <a href="https://digitalker.stanford.edu/_pdfs/Digitized-Ker-Catalogue.pdf">PDF</a>.</p></noscript>
 </div>
 
-<script src="/ker-catalogue-preview/public/js/ker-catalogue.js?v=3" defer></script>
+<script src="/ker-catalogue-preview/public/js/ker-catalogue.js?v=4" defer></script>
 
 </div>
 
