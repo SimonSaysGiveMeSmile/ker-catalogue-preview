@@ -31,7 +31,7 @@
 </head>
 
 
-  <body class="theme-base-08"><div role="note" style="background:#fff4d6;border-bottom:1px solid #e0c87a;padding:.6rem 1rem;font:15px/1.4 'PT Sans',sans-serif;color:#333;text-align:center">Preview of a proposed addition to the <a href="https://digitalker.stanford.edu/">Digital Ker</a> site. Not an official page; the PDF it links to remains the authoritative text.</div>
+  <body class="theme-base-08"><div role="note" style="background:#fff4d6;border-bottom:1px solid #e0c87a;padding:.6rem 1rem .6rem 4.5rem;font:15px/1.4 'PT Sans',sans-serif;color:#333;text-align:center">Preview of a proposed addition to the <a href="https://digitalker.stanford.edu/">Digital Ker</a> site. Not an official page; the PDF it links to remains the authoritative text.</div>
 
     <!-- Target for toggling the sidebar `.sidebar-checkbox` is for regular
      styles, `#sidebar-checkbox` for behavior. -->
@@ -154,7 +154,7 @@
       <div class="container content">
         <div class="page">
   <h1 class="page-title">Searchable Digitized Catalogue (beta)</h1>
-  <link rel="stylesheet" href="/ker-catalogue-preview/public/css/ker-catalogue.css">
+  <link rel="stylesheet" href="/ker-catalogue-preview/public/css/ker-catalogue.css?v=3">
 
 <div id="ker-app"
      data-src="/ker-catalogue-preview/public/data/ker-catalogue.json"
@@ -166,54 +166,62 @@
     Every entry links back to its page in the PDF, which remains the authoritative text.
   </p>
 
-  <p class="message ker-beta">
-    <strong>Beta.</strong> These records were extracted automatically from the PDF. Superscripts are kept
-    in the Date line (e.g. <em>s. xi<sup>1</sup></em>) but appear flattened elsewhere (e.g. <em>fols 3r-13r</em>),
-    and italics are not kept. The City, Repository and Century filters are derived from the printed
-    Shelfmark and Date. Please check the PDF before citing.
-  </p>
+  <details class="ker-about">
+    <summary>How these records were made, and their limits</summary>
+    <p>
+      These records were extracted automatically from the PDF. Superscripts are kept
+      in the Date line (e.g. <em>s. xi<sup>1</sup></em>) but appear flattened elsewhere (e.g. <em>fols 3r-13r</em>),
+      and italics are not kept. The City, Repository and Century filters are derived from the printed
+      Shelfmark and Date. Please check the PDF before citing.
+    </p>
+  </details>
 
   <form class="ker-controls" role="search" aria-label="Search the catalogue" onsubmit="return false">
     <div class="ker-field ker-field-q">
       <label for="ker-q">Search all fields</label>
       <input type="search" id="ker-q" name="q" autocomplete="off" spellcheck="false"
-             placeholder="e.g. Ælfric, Cotton Julius, Worcester, 104"
+             placeholder="Ælfric, Cotton Julius, Worcester, 104…"
              aria-describedby="ker-q-hint">
-      <small id="ker-q-hint">Words are matched in any order; accents are ignored.</small>
+      <small id="ker-q-hint">Words match in any order; accents are ignored.</small>
     </div>
-    <div class="ker-field">
-      <label for="ker-city">City</label>
-      <select id="ker-city" name="city"><option value="">All cities</option></select>
+    <div class="ker-filters">
+      <div class="ker-field">
+        <label for="ker-city">City</label>
+        <select id="ker-city" name="city"><option value="">All cities</option></select>
+      </div>
+      <div class="ker-field">
+        <label for="ker-cent">Century (in Date)</label>
+        <select id="ker-cent" name="cent"><option value="">Any century</option></select>
+      </div>
+      <div class="ker-field ker-field-repo">
+        <label for="ker-repo">Repository</label>
+        <select id="ker-repo" name="repo"><option value="">All repositories</option></select>
+      </div>
     </div>
-    <div class="ker-field">
-      <label for="ker-repo">Repository</label>
-      <select id="ker-repo" name="repo"><option value="">All repositories</option></select>
-    </div>
-    <div class="ker-field">
-      <label for="ker-cent">Century (in Date)</label>
-      <select id="ker-cent" name="cent"><option value="">Any century</option></select>
-    </div>
-    <div class="ker-field">
-      <label for="ker-sort">Sort by</label>
-      <select id="ker-sort" name="sort">
-        <option value="ker">Ker number (PDF order)</option>
-        <option value="shelf">Shelfmark</option>
-      </select>
-    </div>
-    <div class="ker-field ker-field-check">
-      <input type="checkbox" id="ker-img" name="img">
-      <label for="ker-img">Has a link to digital images</label>
-    </div>
-    <div class="ker-field ker-field-reset">
-      <button type="button" id="ker-reset">Clear</button>
+    <div class="ker-options">
+      <div class="ker-field-check">
+        <input type="checkbox" id="ker-img" name="img">
+        <label for="ker-img">Only entries with digital images</label>
+      </div>
+      <div class="ker-field-sort">
+        <label for="ker-sort">Sort by</label>
+        <select id="ker-sort" name="sort">
+          <option value="ker">Ker number</option>
+          <option value="shelf">Shelfmark</option>
+        </select>
+      </div>
     </div>
   </form>
 
-  <p id="ker-status" class="ker-status" role="status" aria-live="polite">Loading catalogue…</p>
+  <div class="ker-summary">
+    <p id="ker-status" class="ker-status" role="status" aria-live="polite">Loading catalogue…</p>
+    <button type="button" id="ker-reset" class="ker-reset" hidden>Clear search and filters</button>
+  </div>
   <ol id="ker-results" class="ker-results"></ol>
   <button type="button" id="ker-more" class="ker-more" hidden>Show more</button>
 
-  <p class="ker-download">Data: <a href="/ker-catalogue-preview/public/data/ker-catalogue.csv">CSV</a> ·
+  <p class="ker-download">Download the data as
+    <a href="/ker-catalogue-preview/public/data/ker-catalogue.csv">CSV</a> or
     <a href="/ker-catalogue-preview/public/data/ker-catalogue.json">JSON</a>
     (generated from the PDF; see <code>_tools/ker-catalogue/</code>).</p>
 
@@ -221,7 +229,7 @@
     <a href="https://digitalker.stanford.edu/_pdfs/Digitized-Ker-Catalogue.pdf">PDF</a>.</p></noscript>
 </div>
 
-<script src="/ker-catalogue-preview/public/js/ker-catalogue.js" defer></script>
+<script src="/ker-catalogue-preview/public/js/ker-catalogue.js?v=3" defer></script>
 
 </div>
 
